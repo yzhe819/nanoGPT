@@ -4,6 +4,7 @@ import torch
 max_iters = 5000
 eval_interval = 250
 learning_rate = 6e-4
+weight_decay = 1e-1
 eval_iters = 50
 seed = 1337
 

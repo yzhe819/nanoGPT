@@ -12,8 +12,8 @@ with open('./data/input.txt', 'r', encoding='utf-8') as f:
 # vocabulary will be:  !$&',-.3:;?@ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
 chars = sorted(list(set(text)))
 vocab_size = len(chars) # 65 unique characters
-print(''.join(chars))
-print(vocab_size)
+# print(''.join(chars))
+# print(vocab_size)
 
 # create a mapping between characters and integers
 stoi = { ch:i for i, ch in enumerate(chars) } # string to integer
@@ -211,8 +211,8 @@ m = model.to(device)
 # print the number of parameters in the model
 print(sum(p.numel() for p in m.parameters())/1e6, 'M parameters')
 
-# create a PyTorch optimizer
-optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
+# create a PyTorch optimizer with weight decay applied to all parameters
+optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
 
 for iter in range(max_iters):
 
